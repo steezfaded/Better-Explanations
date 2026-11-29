@@ -1,0 +1,27 @@
+{
+  "name": "better-explanations",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable video production engine for the Better Explanations YouTube channel",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "tsx scripts/render.ts",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.260",
+    "@remotion/media-utils": "4.0.260",
+    "@remotion/renderer": "4.0.260",
+    "kokoro-js": "^1.2.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.260",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "tsx": "4.19.2",
+    "typescript": "5.5.4"
+  }
+}
