@@ -9,6 +9,7 @@
     {
       "text": "Why can't you put your phone down, even when nothing new is happening?",
       "pose": "thinking",
+      "diagram": "phone",
       "startSec": 0,
       "endSec": 4.925,
       "startFrame": 0,
@@ -17,6 +18,7 @@
     {
       "text": "It's not because you're weak-willed.",
       "pose": "shake-head",
+      "diagram": "brain",
       "startSec": 5.225,
       "endSec": 8,
       "startFrame": 157,
@@ -25,6 +27,7 @@
     {
       "text": "It's because your phone is quietly built like a slot machine.",
       "pose": "surprised",
+      "diagram": "slot-machine",
       "startSec": 8.3,
       "endSec": 12.675,
       "startFrame": 249,
@@ -33,6 +36,7 @@
     {
       "text": "Dopamine isn't really about pleasure.",
       "pose": "point-up",
+      "diagram": "brain-lit",
       "startSec": 12.975,
       "endSec": 16.125,
       "startFrame": 389,
@@ -41,6 +45,7 @@
     {
       "text": "It's about prediction, about not knowing exactly what happens next.",
       "pose": "explain",
+      "diagram": "question",
       "startSec": 16.425,
       "endSec": 21.475,
       "startFrame": 493,
@@ -67,6 +72,7 @@
     {
       "text": "Psychologists call this a variable reward schedule.",
       "pose": "explain",
+      "diagram": "slot-machine",
       "startSec": 31.375,
       "endSec": 35.775,
       "startFrame": 941,
@@ -75,6 +81,7 @@
     {
       "text": "It's the exact mechanism that makes slot machines so hard to walk away from.",
       "pose": "point-forward",
+      "diagram": "slot-machine-pull",
       "startSec": 36.075,
       "endSec": 42.025,
       "startFrame": 1082,
@@ -83,6 +90,7 @@
     {
       "text": "Every pull might be nothing, or it might be the big one.",
       "pose": "thinking",
+      "diagram": "slot-machine-pull",
       "startSec": 42.325,
       "endSec": 46.575,
       "startFrame": 1270,
@@ -91,6 +99,7 @@
     {
       "text": "Your phone runs on that same schedule.",
       "pose": "nod",
+      "diagram": "phone",
       "startSec": 46.875,
       "endSec": 50.175,
       "startFrame": 1406,
@@ -99,6 +108,7 @@
     {
       "text": "Most notifications are nothing.",
       "pose": "shrug",
+      "diagram": "notification-off",
       "startSec": 50.475,
       "endSec": 53.45,
       "startFrame": 1514,
@@ -107,6 +117,7 @@
     {
       "text": "But every so often, one is genuinely exciting.",
       "pose": "celebrate",
+      "diagram": "notification-on",
       "startSec": 53.75,
       "endSec": 57.875,
       "startFrame": 1613,
@@ -115,6 +126,7 @@
     {
       "text": "So your brain keeps betting that this check will be the one.",
       "pose": "explain",
+      "diagram": "brain-lit",
       "startSec": 58.175,
       "endSec": 62.075,
       "startFrame": 1745,
@@ -123,6 +135,7 @@
     {
       "text": "App designers know this, and they build for it on purpose.",
       "pose": "point-up",
+      "diagram": "gear",
       "startSec": 62.375,
       "endSec": 66.675,
       "startFrame": 1871,
@@ -131,6 +144,7 @@
     {
       "text": "Infinite scroll removes every natural stopping point.",
       "pose": "explain",
+      "diagram": "scroll-feed",
       "startSec": 66.975,
       "endSec": 71.375,
       "startFrame": 2009,
@@ -139,6 +153,7 @@
     {
       "text": "So there's never a moment where your brain decides it's done.",
       "pose": "shrug",
+      "diagram": "scroll-feed",
       "startSec": 71.675,
       "endSec": 76.2,
       "startFrame": 2150,
@@ -147,6 +162,7 @@
     {
       "text": "Once you see the slot machine, you can't unsee it.",
       "pose": "celebrate",
+      "diagram": "eye",
       "startSec": 76.5,
       "endSec": 80.375,
       "startFrame": 2295,
@@ -155,6 +171,7 @@
     {
       "text": "And that's the first real step to putting the phone down.",
       "pose": "nod",
+      "diagram": "phone",
       "startSec": 80.675,
       "endSec": 84.625,
       "startFrame": 2420,

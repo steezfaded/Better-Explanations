@@ -4,6 +4,17 @@ import { StickFigure } from '../character/StickFigure';
 import { resolvePose } from '../character/poseRegistry';
 import { Camera } from '../scene/Camera';
 import { RewardPulses } from '../scene/RewardPulses';
+import {
+	entrance,
+	PhoneIcon,
+	BrainIcon,
+	SlotMachineIcon,
+	NotificationIcon,
+	GearIcon,
+	ScrollFeedIcon,
+	EyeIcon,
+	QuestionIcon,
+} from '../scene/icons';
 import { beatProgressAtFrame, NarrationManifest } from '../scene/narration';
 import manifest from '../content/why-you-check-your-phone.beats.json';
 
@@ -45,6 +56,39 @@ export const WhyYouCheckYourPhone: React.FC = () => {
 	};
 
 	const showDiagram = beat.diagram;
+	const { opacity, scale } = entrance(secondsIntoBeat);
+
+	// Every beat gets a concrete visual on the right side of the frame — the
+	// stick figure explains on the left, this half shows the thing being
+	// talked about, so the frame is never just an empty-background figure.
+	const renderIcon = () => {
+		switch (showDiagram) {
+			case 'phone':
+				return <PhoneIcon t={secondsIntoBeat} />;
+			case 'brain':
+				return <BrainIcon t={secondsIntoBeat} />;
+			case 'brain-lit':
+				return <BrainIcon t={secondsIntoBeat} lit />;
+			case 'slot-machine':
+				return <SlotMachineIcon t={secondsIntoBeat} />;
+			case 'slot-machine-pull':
+				return <SlotMachineIcon t={secondsIntoBeat} pulling />;
+			case 'notification-off':
+				return <NotificationIcon t={secondsIntoBeat} />;
+			case 'notification-on':
+				return <NotificationIcon t={secondsIntoBeat} active />;
+			case 'gear':
+				return <GearIcon t={secondsIntoBeat} />;
+			case 'scroll-feed':
+				return <ScrollFeedIcon t={secondsIntoBeat} />;
+			case 'eye':
+				return <EyeIcon t={secondsIntoBeat} />;
+			case 'question':
+				return <QuestionIcon t={secondsIntoBeat} />;
+			default:
+				return null;
+		}
+	};
 
 	return (
 		<AbsoluteFill style={{ backgroundColor: '#fdf6e9' }}>
@@ -78,6 +122,11 @@ export const WhyYouCheckYourPhone: React.FC = () => {
 							pulseFrames={randomLooking(variableBeat)}
 							label="random reward"
 						/>
+					)}
+					{showDiagram !== 'fixed' && showDiagram !== 'variable' && renderIcon() && (
+						<g transform={`translate(1400, 460) scale(${scale})`} opacity={opacity}>
+							{renderIcon()}
+						</g>
 					)}
 				</svg>
 			</Camera>
