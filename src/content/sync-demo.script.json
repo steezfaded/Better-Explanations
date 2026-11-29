@@ -1,0 +1,13 @@
+{
+	"slug": "sync-demo",
+	"voice": "am_michael",
+	"fps": 30,
+	"gapSeconds": 0.3,
+	"beats": [
+		{ "text": "Why do we always say we'll do it tomorrow?", "pose": "thinking" },
+		{ "text": "Even when we know, deep down, that we won't.", "pose": "shrug" },
+		{ "text": "Turns out, your brain is on a schedule.", "pose": "point-up" },
+		{ "text": "And it's not the one on your wall.", "pose": "explain" },
+		{ "text": "Once you see it, you can't unsee it.", "pose": "celebrate" }
+	]
+}

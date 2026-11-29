@@ -14,9 +14,11 @@ headless Chrome + ffmpeg.
 
 ## Status
 
-This is the proof-of-pipeline stage: narration → character rig → camera →
-render all work end to end (`Demo` composition). It is **not yet** a
-"give me a topic, get a finished video" system — see "What's next" below.
+Narration → beat-level timing → character rig → camera → render all work
+end to end, with pose changes driven by the *actual* duration of each
+narration beat rather than guessed frame numbers (`SyncedDemo` composition —
+see "Narration sync" below). It is **not yet** a "give me a topic, get a
+finished video" system — see "What's next" below.
 
 ## Project layout
 
@@ -27,18 +29,33 @@ src/
   character/
     types.ts               CharacterPose shape — the rig's "skeleton" data
     StickFigure.tsx         Pure renderer: pose in, SVG out. No animation logic.
-    poses.ts                Pose generators: idle, walk, sit, think, point.
-                            Add new poses here as new gestures are needed.
+    poses.ts                Pose generators: idle, walk, sit, thinking, point,
+                            shrug, nod/shake-head, explain, surprised, celebrate.
+                            Add new poses here as new gestures are needed —
+                            never modify an existing one (old videos reference
+                            these by name; a changed pose changes old renders).
+    poseRegistry.ts         Maps a beat's `pose` name (string, from a
+                            generated beats.json) to its generator function.
+                            Add one line here whenever you add a pose to
+                            poses.ts.
   scene/
     Camera.tsx              Keyframed pan/zoom wrapper
     Clock.tsx               Analog clock that sweeps forward (the "show time
                             passing, don't write '10 minutes later'" primitive)
     transitions.tsx         Fade-in/out scene wrapper
+    narration.ts            Reads a beats.json manifest; resolves which beat
+                            (and how far into it) is active at a given frame.
   compositions/
     SmokeTest.tsx           Minimal render sanity check (no audio/character)
-    Demo.tsx                First real end-to-end composition
+    Demo.tsx                First end-to-end composition (hand-timed beats —
+                            kept as a before/after reference against SyncedDemo)
+    SyncedDemo.tsx          Same idea, but every pose change is driven by a
+                            beats.json manifest's real narration timing
     <YourVideo>.tsx         One file per actual video, composed from the
                             character + scene primitives above
+  content/
+    <slug>.script.json      Input: narration script broken into beats (text + pose name)
+    <slug>.beats.json       Output: real per-beat timing, generated from <slug>.script.json
 
 models/
   onnx-community/Kokoro-82M-v1.0-ONNX/   Local Kokoro TTS weights (see below)
@@ -47,24 +64,56 @@ public/
   <narration audio files>   staticFile()-accessible assets referenced by compositions
 
 scripts/
-  tts-test.mjs              Standalone narration generation smoke test
+  tts-test.mjs              Standalone single-string narration smoke test
+  generate-narration.mjs    Takes a <slug>.script.json, generates each beat's
+                            audio with Kokoro, stitches it into one .wav, and
+                            writes <slug>.beats.json with each beat's real
+                            start/end time and frame — this is what makes
+                            SyncedDemo's timing real instead of guessed.
 ```
 
 ## Adding a new video
 
-1. Write the narration script (plain text).
-2. Generate narration audio with Kokoro (see "Narration" below), save the
-   `.wav` into `public/`.
-3. Create `src/compositions/<VideoName>.tsx`. Storyboard it as a sequence of
-   beats, each driven by frame ranges — compose from `StickFigure` +
-   pose generators (or new ones added to `poses.ts`) + `Camera` + `Clock`/other
-   scene primitives.
-4. Register it in `src/Root.tsx` with its exact duration
-   (`narration duration in seconds × 30`, plus any lead-in/out).
+1. Write the script as beats in `src/content/<slug>.script.json`: each beat
+   is one sentence/clause of narration plus the `pose` name it should drive
+   (see `src/content/sync-demo.script.json` for the shape, and
+   `poseRegistry.ts` for valid pose names).
+2. Generate narration + real timing:
+   `node scripts/generate-narration.mjs src/content/<slug>.script.json`.
+   This writes `public/<slug>.wav` and `src/content/<slug>.beats.json` — the
+   latter has each beat's actual start/end frame, computed from that beat's
+   own rendered audio duration.
+3. Create `src/compositions/<VideoName>.tsx` modeled on `SyncedDemo.tsx`:
+   import the beats manifest, use `beatProgressAtFrame` to get the active
+   beat, `resolvePose` to turn its `pose` name into a `CharacterPose`, and
+   compose with `Camera`/`Clock`/other scene primitives keyed off beat frame
+   numbers (not guessed ones).
+4. Register it in `src/Root.tsx` with `durationInFrames` set from the
+   manifest's `durationFrames` (see how `SyncedDemo` is registered).
 5. Render: `npx remotion render src/index.ts <VideoName> out/<name>.mp4`
 6. Watch the full render before calling it done — check for the things in
    the original brief: visual defects, timing problems, unnecessary text,
-   pacing. Fix in the composition, re-render.
+   pacing. Fix in the composition or the script's beats, re-render.
+
+## Narration sync
+
+Pose changes are driven by **real per-beat audio duration**, not guessed
+frame numbers: `generate-narration.mjs` renders each beat separately with
+Kokoro, measures its actual sample count, and writes that as the beat's
+start/end frame in `<slug>.beats.json`. `SyncedDemo.tsx` demonstrates this —
+compare it to `Demo.tsx`, where the single beat boundary (`turnFrame`) was
+hand-guessed.
+
+This is **sentence/clause-level** sync, not word-level: `kokoro-js` (the
+library used for TTS) does not expose per-word or per-phoneme timestamps, so
+there's no alignment data finer than "this whole beat's audio took N
+seconds." Getting to true word-level sync (e.g. so a hand gesture lands on
+the exact word it illustrates, mid-sentence) would need a separate
+forced-alignment pass — running an offline CTC/phoneme aligner against the
+beat's own generated audio and its text — which isn't wired up. Workaround
+in the meantime: keep beats short (one clause each) so "sync" in practice
+means "pose changes land on sentence/clause boundaries," which reads as
+intentional for this channel's pacing even without finer alignment.
 
 ## Narration (Kokoro TTS — free, local, offline)
 
@@ -116,10 +165,10 @@ path, or delete that config line and let Remotion download its own copy.
 - More poses/gestures as real videos demand them (poses.ts is designed to
   grow — add a function, don't modify existing ones, so old videos stay
   reproducible)
-- Research → script step (currently manual)
-- Word-level timing so gestures land precisely on narration (currently
-  hand-timed per composition; Kokoro's output doesn't yet expose
-  word-level timestamps in this setup)
+- Research → script step (currently manual — a human or agent writes the
+  `.script.json` beats by hand)
+- True word-level timing (current sync is sentence/clause-level — see
+  "Narration sync" above for what that would take)
 - Thumbnail/title/description generation
 - A per-video "review checklist" pass before calling a render final
 

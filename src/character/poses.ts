@@ -96,3 +96,102 @@ export function pointPose(frameSeconds: number, upward = false, overrides?: Over
 		overrides,
 	);
 }
+
+/**
+ * Both shoulders raise, palms-up — "I don't know" / "it's not that simple" beats.
+ * `frameSeconds` measured from the start of the gesture; it eases up and holds.
+ */
+export function shrugPose(frameSeconds: number, overrides?: Overrides): CharacterPose {
+	const settle = Math.min(1, frameSeconds * 5);
+	const hold = Math.sin(Math.min(frameSeconds, 1) * Math.PI); // small overshoot-and-settle
+	return merge(
+		{
+			...RESTING_POSE,
+			headTilt: 6 * settle,
+			torsoLean: -1.5 * settle,
+			leftArm: { root: 46 * settle - hold * 4, joint: -70 * settle },
+			rightArm: { root: -46 * settle + hold * 4, joint: 70 * settle },
+			expression: 'worried',
+		},
+		overrides,
+	);
+}
+
+/**
+ * Head nod (agree=true) or head shake (agree=false). `cycles` controls how many
+ * times it repeats within the elapsed `frameSeconds` — call with a fixed window
+ * (e.g. 1.2s) rather than continuously, so it reads as a deliberate beat.
+ */
+export function nodPose(frameSeconds: number, agree = true, cycles = 2, overrides?: Overrides): CharacterPose {
+	const phase = frameSeconds * cycles * Math.PI * 2;
+	const amount = Math.sin(phase);
+	return merge(
+		{
+			...RESTING_POSE,
+			headTilt: agree ? amount * 10 : 0,
+			torsoLean: agree ? amount * 2 : 0,
+			// a head-shake reads better as a slight torso counter-rotation since the
+			// rig has no yaw axis on the head alone
+			facing: !agree && amount < -0.3 ? (-1 as const) : (1 as const),
+			expression: 'neutral',
+		},
+		overrides,
+	);
+}
+
+/**
+ * Two-handed "explaining" gesture — alternating open-palm sweeps, for narration
+ * beats that lay out a concept rather than point at one thing.
+ */
+export function explainPose(frameSeconds: number, overrides?: Overrides): CharacterPose {
+	const phase = frameSeconds * 1.2 * Math.PI * 2;
+	return merge(
+		{
+			...RESTING_POSE,
+			headTilt: Math.sin(phase * 0.5) * 3,
+			torsoLean: Math.sin(phase * 0.5) * 2,
+			leftArm: { root: -40 + Math.sin(phase) * 14, joint: 30 + Math.sin(phase) * 10 },
+			rightArm: { root: 40 - Math.sin(phase + Math.PI) * 14, joint: -30 - Math.sin(phase + Math.PI) * 10 },
+			expression: 'happy',
+		},
+		overrides,
+	);
+}
+
+/**
+ * Sharp recoil — shoulders back, head tilts away, for a sudden-realization or
+ * "wait, what?" beat. `frameSeconds` measured from the start of the startle.
+ */
+export function surprisedPose(frameSeconds: number, overrides?: Overrides): CharacterPose {
+	const snap = Math.min(1, frameSeconds * 8); // fast onset
+	const settle = Math.min(1, Math.max(0, (frameSeconds - 0.15) * 2)); // slower recovery
+	const recoil = snap * (1 - settle * 0.6);
+	return merge(
+		{
+			...RESTING_POSE,
+			headTilt: -10 * recoil,
+			torsoLean: -8 * recoil,
+			leftArm: { root: -20 * recoil, joint: -20 * recoil },
+			rightArm: { root: 20 * recoil, joint: 20 * recoil },
+			expression: 'surprised',
+		},
+		overrides,
+	);
+}
+
+/** Arms-up celebration bounce, for a payoff / "and that's why it works" beat. */
+export function celebratePose(frameSeconds: number, overrides?: Overrides): CharacterPose {
+	const bounce = Math.abs(Math.sin(frameSeconds * 4 * Math.PI));
+	const settle = Math.min(1, frameSeconds * 6);
+	return merge(
+		{
+			...RESTING_POSE,
+			y: -bounce * 14 * settle,
+			headTilt: Math.sin(frameSeconds * 4 * Math.PI) * 4,
+			leftArm: { root: 150 * settle, joint: -10 },
+			rightArm: { root: -150 * settle, joint: 10 },
+			expression: 'happy',
+		},
+		overrides,
+	);
+}

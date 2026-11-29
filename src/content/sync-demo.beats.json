@@ -1,0 +1,50 @@
+{
+  "slug": "sync-demo",
+  "voice": "am_michael",
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationSec": 16.7,
+  "durationFrames": 501,
+  "beats": [
+    {
+      "text": "Why do we always say we'll do it tomorrow?",
+      "pose": "thinking",
+      "startSec": 0,
+      "endSec": 3.325,
+      "startFrame": 0,
+      "endFrame": 100
+    },
+    {
+      "text": "Even when we know, deep down, that we won't.",
+      "pose": "shrug",
+      "startSec": 3.625,
+      "endSec": 7.025,
+      "startFrame": 109,
+      "endFrame": 211
+    },
+    {
+      "text": "Turns out, your brain is on a schedule.",
+      "pose": "point-up",
+      "startSec": 7.325,
+      "endSec": 10.475,
+      "startFrame": 220,
+      "endFrame": 314
+    },
+    {
+      "text": "And it's not the one on your wall.",
+      "pose": "explain",
+      "startSec": 10.775,
+      "endSec": 13.5,
+      "startFrame": 323,
+      "endFrame": 405
+    },
+    {
+      "text": "Once you see it, you can't unsee it.",
+      "pose": "celebrate",
+      "startSec": 13.8,
+      "endSec": 16.7,
+      "startFrame": 414,
+      "endFrame": 501
+    }
+  ]
+}
