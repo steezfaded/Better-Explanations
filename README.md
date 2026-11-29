@@ -16,9 +16,14 @@ headless Chrome + ffmpeg.
 
 Narration → beat-level timing → character rig → camera → render all work
 end to end, with pose changes driven by the *actual* duration of each
-narration beat rather than guessed frame numbers (`SyncedDemo` composition —
-see "Narration sync" below). It is **not yet** a "give me a topic, get a
-finished video" system — see "What's next" below.
+narration beat rather than guessed frame numbers. The first real full-topic
+video is built on this pipeline: `WhyYouCheckYourPhone.tsx` ("Why You Can't
+Stop Checking Your Phone" — variable reward schedules, ~85s), which also
+introduces a diagram primitive (`RewardPulses`) so a concept is shown, not
+just narrated. (`SyncedDemo.tsx` is the minimal proof of the sync mechanism
+itself — see "Narration sync" below.) It is **not yet** a "give me a topic,
+get a finished video" system end to end — the script is still hand-written,
+not researched/generated — see "What's next" below.
 
 ## Project layout
 
@@ -42,15 +47,26 @@ src/
     Camera.tsx              Keyframed pan/zoom wrapper
     Clock.tsx               Analog clock that sweeps forward (the "show time
                             passing, don't write '10 minutes later'" primitive)
+    RewardPulses.tsx        Timeline-with-flashing-pulses diagram — shows a
+                            predictable vs. random reward schedule visually.
+                            A template for "show the concept" diagrams generally:
+                            a scene primitive driven by frame math, not an
+                            illustration or on-screen paragraph of text.
     transitions.tsx         Fade-in/out scene wrapper
     narration.ts            Reads a beats.json manifest; resolves which beat
                             (and how far into it) is active at a given frame.
+                            A beat can carry extra fields beyond text/pose
+                            (e.g. `diagram`) — the generator script passes
+                            through whatever the script author added.
   compositions/
     SmokeTest.tsx           Minimal render sanity check (no audio/character)
     Demo.tsx                First end-to-end composition (hand-timed beats —
                             kept as a before/after reference against SyncedDemo)
     SyncedDemo.tsx          Same idea, but every pose change is driven by a
                             beats.json manifest's real narration timing
+    WhyYouCheckYourPhone.tsx  First real topic video: variable reward
+                            schedules / why phone-checking is compulsive.
+                            Model new videos on this file, not SyncedDemo.
     <YourVideo>.tsx         One file per actual video, composed from the
                             character + scene primitives above
   content/

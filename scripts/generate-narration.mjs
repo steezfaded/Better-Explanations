@@ -85,9 +85,13 @@ for (const beat of renderedBeats) {
 
 	const startSec = startSample / samplingRate;
 	const endSec = endSample / samplingRate;
+	// Spread any extra per-beat fields the script author added (e.g. "diagram")
+	// through to the manifest, so compositions aren't limited to text/pose.
+	const { text, pose, samples, ...extra } = beat;
 	timeline.push({
-		text: beat.text,
-		pose: beat.pose ?? null,
+		text,
+		pose: pose ?? null,
+		...extra,
 		startSec: Number(startSec.toFixed(3)),
 		endSec: Number(endSec.toFixed(3)),
 		startFrame: Math.round(startSec * fps),

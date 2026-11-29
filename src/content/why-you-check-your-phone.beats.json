@@ -1,0 +1,164 @@
+{
+  "slug": "why-you-check-your-phone",
+  "voice": "am_michael",
+  "fps": 30,
+  "sampleRate": 24000,
+  "durationSec": 84.625,
+  "durationFrames": 2539,
+  "beats": [
+    {
+      "text": "Why can't you put your phone down, even when nothing new is happening?",
+      "pose": "thinking",
+      "startSec": 0,
+      "endSec": 4.925,
+      "startFrame": 0,
+      "endFrame": 148
+    },
+    {
+      "text": "It's not because you're weak-willed.",
+      "pose": "shake-head",
+      "startSec": 5.225,
+      "endSec": 8,
+      "startFrame": 157,
+      "endFrame": 240
+    },
+    {
+      "text": "It's because your phone is quietly built like a slot machine.",
+      "pose": "surprised",
+      "startSec": 8.3,
+      "endSec": 12.675,
+      "startFrame": 249,
+      "endFrame": 380
+    },
+    {
+      "text": "Dopamine isn't really about pleasure.",
+      "pose": "point-up",
+      "startSec": 12.975,
+      "endSec": 16.125,
+      "startFrame": 389,
+      "endFrame": 484
+    },
+    {
+      "text": "It's about prediction, about not knowing exactly what happens next.",
+      "pose": "explain",
+      "startSec": 16.425,
+      "endSec": 21.475,
+      "startFrame": 493,
+      "endFrame": 644
+    },
+    {
+      "text": "A reward you can always predict barely registers.",
+      "pose": "shrug",
+      "diagram": "fixed",
+      "startSec": 21.775,
+      "endSec": 25.825,
+      "startFrame": 653,
+      "endFrame": 775
+    },
+    {
+      "text": "But a reward that's random lights your brain up every single time.",
+      "pose": "surprised",
+      "diagram": "variable",
+      "startSec": 26.125,
+      "endSec": 31.075,
+      "startFrame": 784,
+      "endFrame": 932
+    },
+    {
+      "text": "Psychologists call this a variable reward schedule.",
+      "pose": "explain",
+      "startSec": 31.375,
+      "endSec": 35.775,
+      "startFrame": 941,
+      "endFrame": 1073
+    },
+    {
+      "text": "It's the exact mechanism that makes slot machines so hard to walk away from.",
+      "pose": "point-forward",
+      "startSec": 36.075,
+      "endSec": 42.025,
+      "startFrame": 1082,
+      "endFrame": 1261
+    },
+    {
+      "text": "Every pull might be nothing, or it might be the big one.",
+      "pose": "thinking",
+      "startSec": 42.325,
+      "endSec": 46.575,
+      "startFrame": 1270,
+      "endFrame": 1397
+    },
+    {
+      "text": "Your phone runs on that same schedule.",
+      "pose": "nod",
+      "startSec": 46.875,
+      "endSec": 50.175,
+      "startFrame": 1406,
+      "endFrame": 1505
+    },
+    {
+      "text": "Most notifications are nothing.",
+      "pose": "shrug",
+      "startSec": 50.475,
+      "endSec": 53.45,
+      "startFrame": 1514,
+      "endFrame": 1604
+    },
+    {
+      "text": "But every so often, one is genuinely exciting.",
+      "pose": "celebrate",
+      "startSec": 53.75,
+      "endSec": 57.875,
+      "startFrame": 1613,
+      "endFrame": 1736
+    },
+    {
+      "text": "So your brain keeps betting that this check will be the one.",
+      "pose": "explain",
+      "startSec": 58.175,
+      "endSec": 62.075,
+      "startFrame": 1745,
+      "endFrame": 1862
+    },
+    {
+      "text": "App designers know this, and they build for it on purpose.",
+      "pose": "point-up",
+      "startSec": 62.375,
+      "endSec": 66.675,
+      "startFrame": 1871,
+      "endFrame": 2000
+    },
+    {
+      "text": "Infinite scroll removes every natural stopping point.",
+      "pose": "explain",
+      "startSec": 66.975,
+      "endSec": 71.375,
+      "startFrame": 2009,
+      "endFrame": 2141
+    },
+    {
+      "text": "So there's never a moment where your brain decides it's done.",
+      "pose": "shrug",
+      "startSec": 71.675,
+      "endSec": 76.2,
+      "startFrame": 2150,
+      "endFrame": 2286
+    },
+    {
+      "text": "Once you see the slot machine, you can't unsee it.",
+      "pose": "celebrate",
+      "startSec": 76.5,
+      "endSec": 80.375,
+      "startFrame": 2295,
+      "endFrame": 2411
+    },
+    {
+      "text": "And that's the first real step to putting the phone down.",
+      "pose": "nod",
+      "startSec": 80.675,
+      "endSec": 84.625,
+      "startFrame": 2420,
+      "endFrame": 2539
+    }
+  ]
+}

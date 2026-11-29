@@ -13,6 +13,8 @@
 export interface NarrationBeat {
 	text: string;
 	pose: string | null;
+	/** Optional cue for a scene-level visual (e.g. a diagram to show during this beat). */
+	diagram?: string;
 	startSec: number;
 	endSec: number;
 	startFrame: number;
