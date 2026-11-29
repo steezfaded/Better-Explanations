@@ -19,6 +19,8 @@ import {
 	explainPose,
 	surprisedPose,
 	celebratePose,
+	phoneHoldPose,
+	phoneDownPose,
 } from './poses';
 
 export type PoseOverrides = Partial<Pick<CharacterPose, 'x' | 'y' | 'scale' | 'facing' | 'expression'>>;
@@ -37,6 +39,8 @@ export const POSE_REGISTRY: Record<string, (secondsIntoBeat: number, overrides?:
 	explain: (s, o) => explainPose(s, o),
 	surprised: (s, o) => surprisedPose(s, o),
 	celebrate: (s, o) => celebratePose(s, o),
+	'phone-hold': (s, o) => phoneHoldPose(s, o),
+	'phone-down': (s, o) => phoneDownPose(s, o),
 };
 
 /** Resolves a pose name to a pose, falling back to idle for an unknown/missing name. */

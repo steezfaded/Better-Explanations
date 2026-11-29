@@ -179,6 +179,44 @@ export function surprisedPose(frameSeconds: number, overrides?: Overrides): Char
 	);
 }
 
+/**
+ * Holding a phone up in front of the face, reading/scrolling it — the
+ * "checking your phone" pose. A prop (phone icon) is attached at the hand
+ * tip by the composition via `getHandTip`, not placed disconnected nearby.
+ */
+export function phoneHoldPose(frameSeconds: number, overrides?: Overrides): CharacterPose {
+	const bob = Math.sin(frameSeconds * 1.3) * 1.5;
+	const scrollTilt = Math.sin(frameSeconds * 0.9) * 2;
+	return merge(
+		{
+			...RESTING_POSE,
+			headTilt: -16 + bob + scrollTilt,
+			torsoLean: 4,
+			rightArm: { root: -82, joint: -58 },
+			leftArm: { root: 14, joint: 18 },
+			expression: 'neutral',
+		},
+		overrides,
+	);
+}
+
+/** Lowering the phone to the side — the "putting it down" beat. */
+export function phoneDownPose(frameSeconds: number, overrides?: Overrides): CharacterPose {
+	const settle = Math.min(1, frameSeconds * 2.5);
+	const bob = Math.sin(frameSeconds * 1.3) * 1.5;
+	return merge(
+		{
+			...RESTING_POSE,
+			headTilt: -16 * (1 - settle) + bob,
+			torsoLean: 2 * (1 - settle),
+			rightArm: { root: -82 * (1 - settle) + 8 * settle, joint: -58 * (1 - settle) + 8 * settle },
+			leftArm: { root: 8, joint: 10 },
+			expression: 'happy',
+		},
+		overrides,
+	);
+}
+
 /** Arms-up celebration bounce, for a payoff / "and that's why it works" beat. */
 export function celebratePose(frameSeconds: number, overrides?: Overrides): CharacterPose {
 	const bounce = Math.abs(Math.sin(frameSeconds * 4 * Math.PI));

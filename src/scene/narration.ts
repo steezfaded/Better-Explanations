@@ -15,6 +15,8 @@ export interface NarrationBeat {
 	pose: string | null;
 	/** Optional cue for a scene-level visual (e.g. a diagram to show during this beat). */
 	diagram?: string;
+	/** Optional backdrop/environment cue for this beat (e.g. "bedroom", "casino"). */
+	scene?: string;
 	startSec: number;
 	endSec: number;
 	startFrame: number;

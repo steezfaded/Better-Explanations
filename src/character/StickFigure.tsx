@@ -1,28 +1,6 @@
 import React from 'react';
 import { CharacterPose, Expression } from './types';
-
-// Proportions (in local units, before `scale`). Loosely matches the bold,
-// thick-stroke stick figure used in the first two uploaded videos.
-const HEAD_R = 26;
-const NECK_LEN = 14;
-const TORSO_LEN = 108;
-const UPPER_ARM = 66;
-const LOWER_ARM = 62;
-const UPPER_LEG = 92;
-const LOWER_LEG = 86;
-const STROKE = 11;
-const COLOR = '#1a1a1a';
-
-const deg2rad = (d: number) => (d * Math.PI) / 180;
-
-/** Rotate a unit "down" vector by `angleDeg` and scale by `len`. */
-function fromAngle(originX: number, originY: number, angleDeg: number, len: number) {
-	const a = deg2rad(angleDeg);
-	return {
-		x: originX + Math.sin(a) * len,
-		y: originY + Math.cos(a) * len,
-	};
-}
+import { HEAD_R, NECK_LEN, TORSO_LEN, UPPER_ARM, LOWER_ARM, UPPER_LEG, LOWER_LEG, STROKE, COLOR, fromAngle } from './rig';
 
 const Limb: React.FC<{
 	origin: { x: number; y: number };
